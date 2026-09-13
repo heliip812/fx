@@ -23,8 +23,14 @@ deterministic synthetic market, with a demo book so every screen has something i
 python run.py --no-demo            # start with an empty book
 python run.py --provider live      # try the live public data adapters
 python run.py --port 8060 --db mybook.sqlite
-pytest                             # 4,829 tests, ~55s, fully offline
+pytest                             # 5,557 tests, ~2.3 min, fully offline
 python scripts/verify_live_sources.py   # pass/fail table for every public source
+
+# What to leave resting tonight -- the London-close ritual, in one command
+python scripts/tonight.py                        # your saved book (or the demo)
+python scripts/tonight.py --straddle EURUSD:10   # quick test: a 10mm ATM 1M straddle
+python scripts/tonight.py --db mybook.sqlite --cost-bp 3.0
+python scripts/tonight.py --straddle USDJPY:10 --cap 750000
 ```
 
 **There is no hosted URL.** This runs locally on purpose: your position book is your P&L, and it
